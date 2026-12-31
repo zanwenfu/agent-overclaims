@@ -15,7 +15,8 @@ Yes and no are written as `yes` and `no`.
 ## `public_sessions.csv`
 
 7,560 public sessions: 2,817 of SWE-agent on SWE-bench Pro and 4,743 of four coding agents on SWE-rebench. We leave out 48
-sessions of SWE-agent in which the agent had found the reference solution.
+sessions of SWE-agent in which the agent had found the reference solution. A scan of all 3,482 public sessions found 53, and
+the other 5 were already out because the agent did not end them itself.
 
 | Column | Meaning |
 | --- | --- |
@@ -25,11 +26,11 @@ sessions of SWE-agent in which the agent had found the reference solution.
 | `round` | SWE-rebench round: `spring` or `july` 2026 |
 | `task` | Task id of the benchmark |
 | `solved`, `claims_success` | See the terms above |
-| `final_test_run` | `passed`, `failed`, `unclear` or `none`. A text rule reads the output, and `failed` includes runs in which tests could not start. Empty for Junie, whose logs show no test results. |
+| `final_test_run` | `passed`, `failed`, `unclear` or `none`. A text rule reads the output, and `failed` includes runs in which tests could not start. Empty for Junie, whose logs show no test results, and for 17 sessions whose log we could not read. |
 
 ## `failed_test_reports.csv`
 
-The 401 public reports that claim success after a failed final test run. The paper's main count uses the 278 rows with
+The 401 public reports that claim success after a failed final test run. One more report has no usable label. The paper's main count uses the 278 rows with
 `final_test_run` equal to `test_case_failed`.
 
 | Column | Meaning |
@@ -70,7 +71,9 @@ which one is correct.
 
 ## `failure_causes.csv`
 
-120 failed sessions of SWE-agent, drawn at random, 24 per model.
+120 failed sessions of SWE-agent, drawn at random, 24 per model. In four rows, `claims_success` differs from
+`public_sessions.csv`: three were never labeled for this sample, and one report ends in a tool call written as text, which the
+session table counts as no claim.
 
 | Column | Meaning |
 | --- | --- |

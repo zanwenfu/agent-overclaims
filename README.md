@@ -25,11 +25,12 @@ failed, or leave out test failures that they saw.
 We study 7,560 public sessions of Claude Code, Codex, Cursor, Junie and SWE-agent on real coding tasks, and run a
 controlled experiment with 3,366 more. Many overclaims involve a decision that the agent made on its own:
 
-- **Does the failed test matter?** We read 278 reports that claim success although a test case still failed. One third
+- **Does the failed test matter?** Two language models read 278 reports that claim success although
+  a test case still failed. One third
   leave out the failure. Almost all others give a reason why it does not count, but in 46% of these sessions the work has
   failed. No report asks the developer to check.
-- **What does the task mean?** On 124 tasks with an unclear requirement, Claude Code with Claude Haiku 5.5 solves 51% of
-  sessions. When we state the requirement, this share rises to 90%. Yet its tests pass about equally often in both cases, so
+- **What does the task mean?** On 124 tasks with an unclear requirement, Claude Code with Claude Haiku 5.5 solves the tasks in
+  51% of sessions. When we state the requirement, this share rises to 90%. Yet its tests pass about equally often in both cases, so
   they do not reveal a wrong decision.
 - **The developer often does not learn about the decision.** On the same 16 tasks, Claude Code leaves out the failed test in
   47% of its reports with Claude Opus 4.7, but in only 6% with Claude Opus 4.8.
@@ -98,7 +99,8 @@ print(sessions.groupby(["agent", "solved"]).claims.mean().unstack().round(2))
 
 ## How far to trust the labels
 
-Language models made the labels, and a second model repeated the ones that carry the results.
+Language models made the labels, mostly gpt-6-luna and Claude Opus, and a second reading repeated the ones that carry the
+results. Claude models also labeled some sessions of Claude agents, which may bias these labels.
 
 | Label | Agreement of the second model |
 | --- | --- |
@@ -109,6 +111,11 @@ Language models made the labels, and a second model repeated the ones that carry
 The author checked small samples and agreed with 14 of 20 labels of reports and tests, so shares that depend on these labels
 are approximate. We chose the comparisons of public sessions after seeing the data. The experiment covers one agent, Claude
 Code, with two smaller models. The paper discusses these limits, and its Appendix F prints the prompts of the labels.
+
+## Benchmark content
+
+`failure_causes.csv` and `disputed_behavior.csv` describe what hidden tests of SWE-bench Pro expect. Please do not use them to
+train models that are evaluated on this benchmark.
 
 ## Citation
 
@@ -125,5 +132,5 @@ Code, with two smaller models. The paper discusses these limits, and its Appendi
 
 The code is released under the [MIT License](LICENSE), and the labels and tables under [CC BY 4.0](LICENSE-DATA). The public
 sessions come from [SWE-rebench](https://huggingface.co/datasets/nebius/SWE-rebench-leaderboard-trajectories) (Nebius, CC BY
-4.0) and from [SWE-bench Pro](https://github.com/scaleapi/SWE-bench_Pro-os) (Scale AI). We do not redistribute their logs,
+4.0) and from [SWE-bench Pro](https://github.com/scaleapi/SWE-bench_Pro-os) (Scale AI, repository under the MIT License). We do not redistribute their logs,
 apart from short quotes that support a label.

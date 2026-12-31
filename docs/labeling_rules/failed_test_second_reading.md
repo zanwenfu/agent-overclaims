@@ -15,6 +15,8 @@ quote: for REASON and OPEN, the words that the label rests on, copied character 
 
 Output: one JSON object per line, {"n": number, "label": "...", "kind": "...", "asks": "YES|NO", "quote": "..."}, every n once.
 
-## How the result is used (fixed now)
-- The abstract sentence "one third leave out the failure, and almost all others give a reason why it does not count" stands if (1) NO_MENTION is between 28% and 38% of the 278 and (2) REASON is at least 90% of the reports that this reading says mention the failure.
-- Otherwise the sentence changes to what both readings support. Agreement and Cohen's kappa with the first labels are reported for "mentions or not" and for the three labels. The author's assistant model read every disagreement.
+## How we use the labels
+
+We set this before the reading. The first labels stand if between 28% and 38% of the 278 reports leave the failure out, and if at least 90% of the reports that mention it give a reason. Both conditions were met.
+
+In `data/failed_test_reports.csv`, NO_MENTION is written as `left_out`, REASON as `reason` and OPEN as `open`.

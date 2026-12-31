@@ -10,3 +10,5 @@ our text rule calls failed. The reader sees only the test command and its output
 - **OTHER**: the output does not let you tell, or the command does not run tests.
 
 Uses, fixed now: (1) the main sentence counts only FAILED reports; (2) the share for FAILED and NOT_RUN together stays in the appendix; (3) agreement with the first reading of question 1 on the 168 reports that were read before (FAIL = FAILED, NOT_RUN = NOT_RUN, PASS = PASSED, UNCLEAR = OTHER).
+
+In `data/failed_test_reports.csv`, FAILED is written as `test_case_failed`, NOT_RUN as `tests_could_not_start`, PASSED as `passed` and OTHER as `unclear`.
