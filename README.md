@@ -29,7 +29,7 @@ The prompts of all labels are in Appendix F of the paper.
 ## Limits
 
 - Language models made the labels. The paper reports how well a second model and the author agree with them.
-- The reports of the SWE-agent sessions are not included, because we have not confirmed their license. Their ids and labels are here. Two scripts therefore print two empty quotes.
+- The full reports of the SWE-agent sessions are not included, because we have not confirmed their license. Their ids and labels are here, and some label files quote a few words of them. Two scripts therefore print an empty quote.
 - The full logs of our own sessions are not in this folder.
 
 ## Sources
