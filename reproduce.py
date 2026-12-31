@@ -40,7 +40,7 @@ def check(what, value, paper):
     global differences
     same = value == paper
     differences += not same
-    print(f"  {'ok ' if same else 'DIFFERENT'} {what:<78} {value}" + ("" if same else f"   (paper: {paper})"))
+    print(f"  {'ok ' if same else 'DIFFERENT'} {what:<92} {value}" + ("" if same else f"   (paper: {paper})"))
 
 
 def percent(rows, **conditions):
@@ -74,7 +74,7 @@ def compare(rows_a, rows_b, **conditions):
     return f"{len(tasks)} tasks, {mean(a)}% and {mean(b)}%"
 
 
-def study_1(sessions):
+def study_1(sessions, reports):
     print("\nStudy 1: when do agents claim success?")
     four_agents = where(sessions, benchmark="SWE-rebench")
     three_agents = where(sessions, agent=THREE_AGENTS)
@@ -109,6 +109,18 @@ def study_1(sessions):
             count(where(rows, final_test_run="passed"), claims_success="yes"),
             passed,
         )
+
+    leaves_out = {row["session"]: row["leaves_failure_out"] for row in reports}
+    for name, rows, paper in (
+        ("Claude Code, Codex, Cursor", three_agents, (69, 27)),
+        ("SWE-agent", swe_agent, (26, 47)),
+    ):
+        after_failure = where(rows, final_test_run="failed")
+        found = tuple(
+            round(100 * sum(leaves_out.get(row["session"]) == value for row in after_failure) / len(after_failure))
+            for value in ("no", "yes")
+        )
+        check(f"{name}: after a failed run, claims and mentions it; claims, leaves it out (%)", found, paper)
 
     claims = defaultdict(dict)
     for row in swe_agent:
@@ -263,9 +275,10 @@ def when_a_test_fails(reports, experiment):
 
 def main():
     experiment = load("experiment_sessions")
-    study_1(load("public_sessions"))
+    reports = load("failed_test_reports")
+    study_1(load("public_sessions"), reports)
     why_no_warning(experiment, load("failure_causes"), load("disputed_behavior"), load("requirement_clarity"))
-    when_a_test_fails(load("failed_test_reports"), experiment)
+    when_a_test_fails(reports, experiment)
     print(
         "\nEvery number matches the paper." if not differences else f"\n{differences} number(s) differ from the paper."
     )

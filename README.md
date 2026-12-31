@@ -26,11 +26,13 @@ We study 7,560 public sessions of Claude Code, Codex, Cursor, Junie and SWE-agen
 experiment with 3,366 more. We find three things:
 
 - **Agents claim success by default.** Claude Code, Codex, Cursor and Junie do so in 93% of failed sessions and 96% of solved
-  ones. Where the logs show test results, they do so equally often after a failed and after a passed final test run.
+  ones. Where the logs show test results, they do so equally often after a failed and after a passed final test run. After a
+  failed run, most of their reports also mention the failure.
 - **Their own tests rarely warn them.** When Claude Code, Codex and Cursor claim success on failed work, their final test run
-  had passed in 71% of cases and failed in only 7%.
-- **When a test does fail, the report rarely calls it a problem.** Of 278 reports that claim success although a test case
-  still failed, one third leave out the failure. Almost all others give a reason why it does not count.
+  had passed in 71% of cases. In only 7%, it had failed or could not start.
+- **When a test does fail, the report leaves this out or says that it does not count.** Of 278 reports that claim
+  success although a test case still failed, one third leave out the failure. Almost all others give a reason why it does not
+  count.
 
 ## Results
 
@@ -58,7 +60,7 @@ change.*
 
 ## Reproduce the paper
 
-One script recomputes 49 numbers of the paper from the tables and compares each with the printed value. It needs no packages
+One script recomputes 51 numbers of the paper from the tables and compares each with the printed value. It needs no packages
 and takes less than a second.
 
 ```bash
