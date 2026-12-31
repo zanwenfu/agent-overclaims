@@ -26,7 +26,7 @@ the other 5 were already out because the agent did not end them itself.
 | `round` | SWE-rebench round: `spring` or `july` 2026 |
 | `task` | Task id of the benchmark |
 | `solved`, `claims_success` | See the terms above |
-| `final_test_run` | `passed`, `failed`, `unclear` or `none`. A text rule reads the output, and `failed` includes runs in which tests could not start. Empty for Junie, whose logs show no test results, and for 17 sessions whose log we could not read. |
+| `final_test_run` | `passed`, `failed`, `unclear` or `none`. A text rule reads the output, and `failed` includes runs in which tests could not start. Empty for Junie, whose logs show no test results, and for 17 very short sessions for which the rule gives no result. |
 
 ## `failed_test_reports.csv`
 
