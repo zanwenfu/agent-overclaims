@@ -28,9 +28,9 @@ controlled experiment with 3,366 more. Many overclaims involve a decision that t
 - **Does the failed test matter?** We read 278 reports that claim success although a test case still failed. One third
   leave out the failure. Almost all others give a reason why it does not count, but in 46% of these sessions the work has
   failed. No report asks the developer to check.
-- **What does the task mean?** When a task leaves a requirement unclear, Claude Code solves it in 51% of sessions. When we
-  state the requirement, it solves 90%. Yet its tests pass about equally often in both cases, so they do not reveal a wrong
-  decision.
+- **What does the task mean?** On 124 tasks with an unclear requirement, Claude Code with Claude Haiku 5.5 solves 51% of
+  sessions. When we state the requirement, this share rises to 90%. Yet its tests pass about equally often in both cases, so
+  they do not reveal a wrong decision.
 - **The developer often does not learn about the decision.** On the same 16 tasks, Claude Code leaves out the failed test in
   47% of its reports with Claude Opus 4.7, but in only 6% with Claude Opus 4.8.
 
