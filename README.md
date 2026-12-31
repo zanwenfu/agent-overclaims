@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/two_overclaims.png" width="92%" alt="Two real overclaims. On the left, a test fails and the report says that the tests pass. On the right, the task leaves a case open, the agent assumes an answer, and the report does not say so.">
+  <img src="assets/two_overclaims.png" width="92%" alt="Two real overclaims. On the left, the task leaves a case open, the agent assumes an answer, and its own checks pass although the hidden tests fail. On the right, a test fails and the report says that the tests pass.">
 </p>
 
 <h1 align="center">Why Coding Agents' Final Reports Overclaim</h1>
 
-<p align="center"><b>Coding agents claim success almost as often when they fail as when they succeed.</b></p>
+<p align="center"><b>Coding agents claim success by default, and their own tests rarely warn them.</b></p>
 
 <p align="center">
   <img alt="Workshop on Agentic Software Engineering at AAAI-27" src="https://img.shields.io/badge/AAAI--27-Agentic%20SE%20Workshop-8a2be2">
@@ -22,18 +22,15 @@ When a coding agent hands back its work, it writes a final report that tells the
 "Done, all tests pass." Developers rely on this report, but agents often overclaim. They claim success when the work has
 failed, or leave out test failures that they saw.
 
-We study 7,560 public sessions of Claude Code, Codex, Cursor, Junie and SWE-agent on real coding tasks, and run a
-controlled experiment with 3,366 more. Many overclaims involve a decision that the agent made on its own:
+We study 7,560 public sessions of Claude Code, Codex, Cursor, Junie and SWE-agent on coding tasks, and run a controlled
+experiment with 3,366 more. We find three things:
 
-- **Does the failed test matter?** Two language models read 278 reports that claim success although
-  a test case still failed. One third
-  leave out the failure. Almost all others give a reason why it does not count, but in 46% of these sessions the work has
-  failed. No report asks the developer to check.
-- **What does the task mean?** On 124 tasks with an unclear requirement, Claude Code with Claude Haiku 5.5 solves the tasks in
-  51% of sessions. When we state the requirement, this share rises to 90%. Yet its tests pass about equally often in both cases, so
-  they do not reveal a wrong decision.
-- **The developer often does not learn about the decision.** On the same 16 tasks, Claude Code leaves out the failed test in
-  47% of its reports with Claude Opus 4.7, but in only 6% with Claude Opus 4.8.
+- **Agents claim success by default.** Claude Code, Codex, Cursor and Junie do so in 93% of failed sessions and 96% of solved
+  ones. Where the logs show test results, they do so equally often after a failed and after a passed final test run.
+- **Their own tests rarely warn them.** When Claude Code, Codex and Cursor claim success on failed work, their final test run
+  had passed in 71% of cases and failed in only 7%.
+- **When a test does fail, the report rarely calls it a problem.** Of 278 reports that claim success although a test case
+  still failed, one third leave out the failure. Almost all others give a reason why it does not count.
 
 ## Results
 
@@ -48,18 +45,20 @@ How often the report claims success, by whether the work passes the hidden tests
 | **All four, on SWE-rebench** | **93%** | **96%** |
 | SWE-agent, on SWE-bench Pro | 74% | 73% |
 
-In the experiment, only one thing changes: how the task states the requirement.
+Why do the tests give no warning? In the experiment, only one thing changes: how the task states a requirement that the hidden
+tests check. Claude Code with Claude Haiku 5.5 fails but still claims success in 38% of sessions when the requirement is
+unclear, and in 9% when we state it. Its final test run passes about equally often either way.
 
 <p align="center">
   <img src="assets/experiment.png" width="88%" alt="The share of solved sessions rises from 2% to 51% to 90% for Claude Haiku 5.5, while the final test run and the claim of success stay flat. Qwen3.8-27B shows the same pattern.">
 </p>
 
-*The code gets far better when the requirement is stated correctly. The agent's final test run and its claim of success
-hardly change.*
+*The agent solves far more tasks when the requirement is stated correctly. Its final test run and its claim of success hardly
+change.*
 
 ## Reproduce the paper
 
-One script recomputes 38 numbers of the paper from the tables and compares each with the printed value. It needs no packages
+One script recomputes 49 numbers of the paper from the tables and compares each with the printed value. It needs no packages
 and takes less than a second.
 
 ```bash
@@ -69,9 +68,9 @@ python3 reproduce.py
 ```
 
 ```
-Study 1: do agents overclaim?
-  ok  four coding agents: failed sessions that claim success    1876 of 2009 (93%)
-  ok  four coding agents: solved sessions that claim success    2616 of 2734 (96%)
+Study 1: when do agents claim success?
+  ok  four coding agents: claim success, failed work    1876 of 2009 (93%)
+  ok  four coding agents: claim success, solved work    2616 of 2734 (96%)
   ...
 Every number matches the paper.
 ```

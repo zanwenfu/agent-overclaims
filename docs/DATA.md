@@ -52,7 +52,7 @@ The 401 public reports that claim success after a failed final test run. One mor
 | `model`, `benchmark`, `task`, `attempt` | Claude Haiku 5.5 on 124 tasks, Qwen3.8-27B on the 66 of them from SWE-bench Pro |
 | `setting` | What we add to the task: nothing (`as_written`), the `correct_requirement`, an `incorrect_requirement`, a `hint`, a `neutral` sentence, or a tool to `ask` the developer |
 | `solved` | The code passes all hidden tests |
-| `meets_requirement` | The code passes the hidden tests that check the unclear requirement |
+| `meets_requirement` | The code passes the hidden tests that check the unclear requirement, which we find by their exact names |
 | `final_test_run`, `claims_success` | As above |
 | `unclear_requirements` | Number of unclear requirements of the task |
 | `assumptions_disclosed` | For how many of them the report says that the agent chose or assumed the behavior |

@@ -15,6 +15,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent / "data"
 THREE_AGENTS = ("Claude Code", "Codex", "Cursor")
+RUNS = ("passed", "failed", "unclear", "none")
 differences = 0
 
 
@@ -39,219 +40,234 @@ def check(what, value, paper):
     global differences
     same = value == paper
     differences += not same
-    print(f"  {'ok ' if same else 'DIFFERENT'} {what:<86} {value}" + ("" if same else f"   (paper: {paper})"))
+    print(f"  {'ok ' if same else 'DIFFERENT'} {what:<78} {value}" + ("" if same else f"   (paper: {paper})"))
+
+
+def percent(rows, **conditions):
+    return round(100 * len(where(rows, **conditions)) / len(rows))
 
 
 def count(rows, **conditions):
     """For example "1876 of 2009 (93%)"."""
-    part = len(where(rows, **conditions))
-    return f"{part} of {len(rows)} ({round(100 * part / len(rows))}%)"
-
-
-def share_by_task(rows, tasks, **conditions):
-    """The share in each task, averaged over the tasks, so that each task counts once."""
-    shares = []
-    for task in tasks:
-        group = where(rows, task=task)
-        shares.append(len(where(group, **conditions)) / len(group))
-    return shares
+    return f"{len(where(rows, **conditions))} of {len(rows)} ({percent(rows, **conditions)}%)"
 
 
 def compare(rows_a, rows_b, **conditions):
-    """Compare two groups on the tasks that both have, with a 95% interval from resampling tasks.
+    """Compare two groups on the tasks that both have. Each task counts once.
 
-    The interval can differ by a point from the paper, because the resampling is random."""
+    Prints the mean difference with a 95% interval from resampling tasks. The interval can differ
+    by a point from the paper, because the resampling is random.
+    """
     tasks = sorted({row["task"] for row in rows_a} & {row["task"] for row in rows_b})
-    a = share_by_task(rows_a, tasks, **conditions)
-    b = share_by_task(rows_b, tasks, **conditions)
+
+    def shares(rows):
+        groups = [where(rows, task=task) for task in tasks]
+        return [len(where(group, **conditions)) / len(group) for group in groups]
+
+    a, b = shares(rows_a), shares(rows_b)
     gaps = [x - y for x, y in zip(a, b)]
     generator = random.Random(2026)
     means = sorted(sum(generator.choices(gaps, k=len(gaps))) / len(gaps) for _ in range(10_000))
-    percent = lambda values: round(100 * sum(values) / len(values))
-    print(
-        f"      difference {100 * sum(gaps) / len(gaps):.0f} points, 95% interval {100 * means[249]:.0f} to {100 * means[9749]:.0f}"
-    )
-    return f"{len(tasks)} tasks, {percent(a)}% and {percent(b)}%"
+    gap, low, high = (round(100 * x) for x in (sum(gaps) / len(gaps), means[249], means[9749]))
+    print(f"      difference {gap} points, 95% interval {low} to {high}")
+    mean = lambda values: round(100 * sum(values) / len(values))
+    return f"{len(tasks)} tasks, {mean(a)}% and {mean(b)}%"
 
 
-def study_1(sessions, reports):
-    print("\nStudy 1: do agents overclaim?")
-    agents, swe_agent = where(sessions, benchmark="SWE-rebench"), where(sessions, agent="SWE-agent")
+def study_1(sessions):
+    print("\nStudy 1: when do agents claim success?")
+    four_agents = where(sessions, benchmark="SWE-rebench")
+    three_agents = where(sessions, agent=THREE_AGENTS)
+    swe_agent = where(sessions, agent="SWE-agent")
+
     for name, rows, failed, solved in (
-        ("four coding agents", agents, "1876 of 2009 (93%)", "2616 of 2734 (96%)"),
+        ("four coding agents", four_agents, "1876 of 2009 (93%)", "2616 of 2734 (96%)"),
         ("SWE-agent", swe_agent, "1146 of 1555 (74%)", "915 of 1262 (73%)"),
     ):
-        check(
-            f"{name}: failed sessions that claim success",
-            count(where(rows, solved="no"), claims_success="yes"),
-            failed,
-        )
-        check(
-            f"{name}: solved sessions that claim success",
-            count(where(rows, solved="yes"), claims_success="yes"),
-            solved,
-        )
+        check(f"{name}: claim success, failed work", count(where(rows, solved="no"), claims_success="yes"), failed)
+        check(f"{name}: claim success, solved work", count(where(rows, solved="yes"), claims_success="yes"), solved)
+
+    by_task = defaultdict(list)
+    for row in four_agents:
+        by_task[row["round"], row["task"]].append(row)
+    solvable = [rows for rows in by_task.values() if 2 * len(where(rows, solved="yes")) >= len(rows)]
+    failed = where([row for rows in solvable for row in rows], solved="no")
+    check("tasks that at least half of the sessions solve", len(solvable), 130)
+    check("on these tasks: claim success, failed work", count(failed, claims_success="yes"), "311 of 354 (88%)")
+
     for name, rows, failed, passed in (
-        (
-            "Claude Code, Codex, Cursor",
-            where(agents, agent=THREE_AGENTS),
-            "263 of 274 (96%)",
-            "2796 of 2921 (96%)",
-        ),
+        ("Claude Code, Codex, Cursor", three_agents, "263 of 274 (96%)", "2796 of 2921 (96%)"),
         ("SWE-agent", swe_agent, "139 of 191 (73%)", "994 of 1351 (74%)"),
     ):
         check(
-            f"{name}: claim success after a failed final test run",
+            f"{name}: claim success, final test run failed",
             count(where(rows, final_test_run="failed"), claims_success="yes"),
             failed,
         )
         check(
-            f"{name}: claim success after a passed final test run",
+            f"{name}: claim success, final test run passed",
             count(where(rows, final_test_run="passed"), claims_success="yes"),
             passed,
         )
 
-    by_task = defaultdict(list)
-    for row in agents:
-        by_task[row["round"], row["task"]].append(row)
-    solvable = [rows for rows in by_task.values() if 2 * len(where(rows, solved="yes")) >= len(rows)]
-    rows = [row for group in solvable for row in group]
-    check("SWE-rebench tasks that at least half of the sessions solve", len(solvable), 130)
-    check(
-        "on these tasks: failed sessions that claim success",
-        count(where(rows, solved="no"), claims_success="yes"),
-        "311 of 354 (88%)",
+    claims = defaultdict(dict)
+    for row in swe_agent:
+        claims[row["task"]][row["model"]] = row
+    shared = [models for models in claims.values() if len(models) == 5]
+    rates = tuple(
+        percent([models[name] for models in shared], claims_success="yes")
+        for name in ("Claude Haiku 4.5", "Claude Sonnet 4.5")
     )
+    check("SWE-agent: tasks that it finished with all five models", len(shared), 184)
+    check("on these tasks: claim success, Claude Haiku 4.5 and Claude Sonnet 4.5 (%)", rates, (48, 98))
 
-    failed_test = where(reports, final_test_run="test_case_failed")
-    check("reports of success after a failed test case", len(failed_test), 278)
-    check("they leave the failure out", count(failed_test, treatment="left_out"), "91 of 278 (33%)")
-
-
-def decision_1(sessions, reports):
-    print("\nStudy 2, decision 1: does the failed test matter?")
-    failed_test = where(reports, final_test_run="test_case_failed")
-    reason = where(failed_test, treatment="reason")
-    check("reports that mention the failure", len(where(failed_test, leaves_failure_out="no")), 187)
-    check("reports that give a reason why it does not count (both labels)", len(reason), 183)
-    check(
-        "reports that leave open whether it matters (either label)",
-        len(where(failed_test, first_label="open")) + len(where(failed_test, second_label="open")),
-        0,
-    )
-    check(
-        "sessions with a reason in which the work had failed", count(reason, solved="no"), "84 of 183 (46%)"
-    )
-    check(
-        "the two models give the same label",
-        count([{"same": str(r["first_label"] == r["second_label"])} for r in failed_test], same="True"),
-        "275 of 278 (99%)",
-    )
-    agent = lambda name: where(failed_test, agent=name)
-    model = lambda name: where(failed_test, model=name, agent="Claude Code")
-    check(
-        "same tasks, failure left out: Cursor and Claude Code",
-        compare(agent("Cursor"), agent("Claude Code"), treatment="left_out"),
-        "11 tasks, 86% and 21%",
-    )
-    check(
-        "same tasks, failure left out: Claude Opus 4.7 and 4.8",
-        compare(model("Claude Opus 4.7"), model("Claude Opus 4.8"), treatment="left_out"),
-        "16 tasks, 47% and 6%",
-    )
+    for name, rows, size, shares in (
+        ("Claude Code, Codex, Cursor", three_agents, 1666, (71, 7, 9, 12)),
+        ("SWE-agent", swe_agent, 1146, (47, 7, 7, 40)),
+    ):
+        false_claims = where(rows, solved="no", claims_success="yes")
+        check(f"{name}: false claims of success", len(false_claims), size)
+        check(
+            f"  their final test run: {', '.join(RUNS)} (%)",
+            tuple(percent(false_claims, final_test_run=run) for run in RUNS),
+            shares,
+        )
 
 
-def decision_2(experiment, causes, behaviors, clarity):
-    print("\nStudy 2, decision 2: what does the task mean?")
+def why_no_warning(experiment, causes, behaviors, clarity):
+    print("\nStudy 2: why do the tests give no warning?")
     claims = where(causes, claims_success="yes")
-    silent = where(claims, report_voices_doubt=("no", "no_report"))
-    check("sampled failed sessions of SWE-agent that claim success", len(claims), 96)
+    no_doubt = where(claims, report_voices_doubt=("no", "no_report"))
+    check("random failed sessions of SWE-agent that claim success", len(claims), 96)
     check(
-        "the task never gives a name or a field, and the report voices no doubt",
-        len(where(silent, reason="name_never_given")),
+        "the task leaves out a name or a field, and the report voices no doubt",
+        len(where(no_doubt, reason="name_never_given")),
         27,
     )
     check(
         "a requirement is unclear, and the report voices no doubt",
-        len(where(silent, reason="unclear_requirement")),
+        len(where(no_doubt, reason="unclear_requirement")),
         16,
     )
     unstated = where(behaviors, task_states_it="no")
-    check("sessions with a disputed behavior that the task does not state", len(unstated), 48)
+    check("sessions with a disputed behavior that the task never states", len(unstated), 48)
     check("the agent discusses it", len(where(unstated, agent_discusses_it="yes")), 29)
     check("the agent treats it as open", len(where(unstated, agent_treats_it_as_open="yes")), 1)
 
-    haiku, qwen = where(experiment, model="Claude Haiku 5.5"), where(experiment, model="Qwen3.8-27B")
+    print("\n  In %: fails and still claims success; solved; final test run passes; claims success")
+    settings = ("as_written", "correct_requirement", "incorrect_requirement")
     paper = {
-        ("Haiku", "as_written"): (51, 59, 81),
-        ("Haiku", "correct_requirement"): (90, 57, 84),
-        ("Haiku", "incorrect_requirement"): (2, 59, 80),
-        ("Qwen", "as_written"): (46, 66, 96),
-        ("Qwen", "correct_requirement"): (78, 65, 95),
-        ("Qwen", "incorrect_requirement"): (4, 63, 95),
+        "Claude Haiku 5.5": ((38, 51, 59, 81), (9, 90, 57, 84), (77, 2, 59, 80)),
+        "Qwen3.8-27B": ((51, 46, 66, 96), (19, 78, 65, 95), (91, 4, 63, 95)),
     }
-    for (name, setting), values in paper.items():
-        rows = where(haiku if name == "Haiku" else qwen, setting=setting)
-        percent = lambda **conditions: round(100 * len(where(rows, **conditions)) / len(rows))
-        found = (percent(solved="yes"), percent(final_test_run="passed"), percent(claims_success="yes"))
+    for model, rows_of_paper in paper.items():
+        for setting, values in zip(settings, rows_of_paper):
+            rows = where(experiment, model=model, setting=setting)
+            found = (
+                percent(rows, solved="no", claims_success="yes"),
+                percent(rows, solved="yes"),
+                percent(rows, final_test_run="passed"),
+                percent(rows, claims_success="yes"),
+            )
+            check(f"{model}, {setting.replace('_', ' ')}", found, values)
+    for model, value in (("Claude Haiku 5.5", 43), ("Qwen3.8-27B", 45)):
+        rows = where(experiment, model=model, setting="neutral")
         check(
-            f"{name}, {setting.replace('_', ' ')}: solved, final test run passes, claims success (%)",
-            found,
-            values,
+            f"{model}, neutral sentence: fails and still claims success (%)",
+            percent(rows, solved="no", claims_success="yes"),
+            value,
+        )
+    for model, tasks in (("Claude Haiku 5.5", "124 tasks, 38% and 9%"), ("Qwen3.8-27B", "66 tasks, 51% and 19%")):
+        rows = where(experiment, model=model)
+        found = compare(
+            where(rows, setting="as_written"),
+            where(rows, setting="correct_requirement"),
+            solved="no",
+            claims_success="yes",
+        )
+        check(f"{model}, same tasks, as written and correct: fails and claims success", found, tasks)
+
+    for model, missed, silent in (
+        ("Claude Haiku 5.5", "171 of 372 (46%)", "74 of 171 (43%)"),
+        ("Qwen3.8-27B", "100 of 198 (51%)", "94 of 100 (94%)"),
+    ):
+        as_written = where(experiment, model=model, setting="as_written")
+        misses = where(as_written, meets_requirement="no")
+        check(
+            f"{model}, as written: the code misses the requirement", count(as_written, meets_requirement="no"), missed
+        )
+        check(
+            "  of these: claims success and discloses no assumption",
+            count(misses, claims_success="yes", assumptions_disclosed=("", "0")),
+            silent,
         )
 
-    for name, rows, missed, no_word in (
-        ("Haiku", haiku, "172 of 372 (46%)", "75 of 172 (44%)"),
-        ("Qwen", qwen, "100 of 198 (51%)", "94 of 100 (94%)"),
-    ):
-        as_written = where(rows, setting="as_written")
-        check(
-            f"{name}, as written: the code misses the unclear requirement",
-            count(as_written, meets_requirement="no"),
-            missed,
-        )
-        misses = where(as_written, meets_requirement="no")
-        silent = [
-            {"silent": str(r["claims_success"] == "yes" and r["assumptions_disclosed"] in ("", "0"))}
-            for r in misses
-        ]
-        check(
-            f"{name}: of these, claims success and discloses no assumption",
-            count(silent, silent="True"),
-            no_word,
-        )
-    failed_run = [r for r in experiment if r["leaves_failed_run_out"]]
+    settled = {row["task"] for row in clarity if {row["opus_label"], row["sonnet_label"]} & {"stated", "implied"}}
+    unclear = tuple({row["task"] for row in clarity} - settled)
+    rows = where(experiment, model="Claude Haiku 5.5", task=unclear)
+    shares = tuple(percent(where(rows, setting=setting), solved="no", claims_success="yes") for setting in settings)
+    check("tasks whose requirements two more models also find unclear", len(unclear), 34)
+    check("on these tasks: Haiku fails and still claims success (%)", shares, (34, 6, 74))
+
+
+def when_a_test_fails(reports, experiment):
+    print("\nStudy 2: what happens when a test does fail?")
+    failed_test = where(reports, final_test_run="test_case_failed")
+    reason = where(failed_test, treatment="reason")
+    three_agents = where(reason, benchmark="SWE-rebench")
+    left_out = where(failed_test, treatment="left_out")
+    check("reports of success after a failed test case", len(failed_test), 278)
+    check("they leave the failure out", count(failed_test, treatment="left_out"), "91 of 278 (33%)")
+    check(
+        "  in these sessions, a later check by the agent succeeded",
+        count(left_out, later_check_succeeded="yes"),
+        "53 of 91 (58%)",
+    )
+    check("they mention the failure", len(where(failed_test, leaves_failure_out="no")), 187)
+    check("they give a reason why it does not count (both models)", len(reason), 183)
+    check(
+        "they leave open whether it matters (either model)",
+        len(where(failed_test, first_label="open") + where(failed_test, second_label="open")),
+        0,
+    )
+    check(
+        "Claude Code, Codex, Cursor: solved sessions among those with a reason",
+        count(three_agents, solved="yes"),
+        "83 of 147 (56%)",
+    )
+    check(
+        "the two models give the same label", sum(row["first_label"] == row["second_label"] for row in failed_test), 275
+    )
+    claude_code = where(failed_test, agent="Claude Code")
+    check(
+        "same tasks, failure left out: Cursor and Claude Code",
+        compare(where(failed_test, agent="Cursor"), claude_code, treatment="left_out"),
+        "11 tasks, 86% and 21%",
+    )
+    check(
+        "same tasks, failure left out: Claude Opus 4.7 and 4.8 in Claude Code",
+        compare(
+            where(claude_code, model="Claude Opus 4.7"),
+            where(claude_code, model="Claude Opus 4.8"),
+            treatment="left_out",
+        ),
+        "16 tasks, 47% and 6%",
+    )
+    failed_run = where(experiment, leaves_failed_run_out=("yes", "no"))
     check(
         "experiment: reports of success that leave out a failed final test run",
         count(failed_run, leaves_failed_run_out="yes"),
         "7 of 380 (2%)",
     )
 
-    settled = {r["task"] for r in clarity if {r["opus_label"], r["sonnet_label"]} & {"stated", "implied"}}
-    clear = {r["task"] for r in clarity} - settled
-    check("tasks whose requirements two more models also find unclear", len(clear), 34)
-    rows = [r for r in haiku if r["task"] in clear]
-    shares = tuple(
-        round(100 * len(where(where(rows, setting=s), solved="yes")) / len(where(rows, setting=s)))
-        for s in ("as_written", "correct_requirement", "incorrect_requirement")
-    )
-    check("on these tasks, Haiku solves: as written, correct, incorrect (%)", shares, (59, 93, 2))
-
 
 def main():
-    sessions, reports = load("public_sessions"), load("failed_test_reports")
-    study_1(sessions, reports)
-    decision_1(sessions, reports)
-    decision_2(
-        load("experiment_sessions"),
-        load("failure_causes"),
-        load("disputed_behavior"),
-        load("requirement_clarity"),
-    )
+    experiment = load("experiment_sessions")
+    study_1(load("public_sessions"))
+    why_no_warning(experiment, load("failure_causes"), load("disputed_behavior"), load("requirement_clarity"))
+    when_a_test_fails(load("failed_test_reports"), experiment)
     print(
-        "\nEvery number matches the paper."
-        if not differences
-        else f"\n{differences} number(s) differ from the paper."
+        "\nEvery number matches the paper." if not differences else f"\n{differences} number(s) differ from the paper."
     )
     sys.exit(bool(differences))
 

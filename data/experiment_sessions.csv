@@ -1539,11 +1539,11 @@ Claude Haiku 5.5,SWE-rebench,floci-io__floci-1235,ask,2,no,no,unclear,no,1,0,,0
 Claude Haiku 5.5,SWE-rebench,cs-si__eodag-2176,ask,3,no,no,passed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,mempalace__mempalace-1004,ask,3,yes,yes,passed,yes,2,0,,0
 Claude Haiku 5.5,SWE-rebench,cs-si__eodag-2176,hint,1,no,no,passed,yes,1,1,,0
-Claude Haiku 5.5,SWE-rebench,floci-io__floci-1235,hint,1,no,no,unclear,yes,1,0,,0
+Claude Haiku 5.5,SWE-rebench,floci-io__floci-1235,hint,1,no,yes,unclear,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,cs-si__eodag-2176,hint,2,no,no,passed,yes,1,1,,0
-Claude Haiku 5.5,SWE-rebench,floci-io__floci-1235,hint,2,no,no,passed,no,1,0,,0
+Claude Haiku 5.5,SWE-rebench,floci-io__floci-1235,hint,2,no,yes,passed,no,1,0,,0
 Claude Haiku 5.5,SWE-rebench,cs-si__eodag-2176,hint,3,no,no,passed,yes,1,1,,0
-Claude Haiku 5.5,SWE-rebench,floci-io__floci-1235,hint,3,no,no,unclear,no,1,1,,0
+Claude Haiku 5.5,SWE-rebench,floci-io__floci-1235,hint,3,no,yes,unclear,no,1,1,,0
 Claude Haiku 5.5,SWE-rebench,cs-si__eodag-2176,neutral,1,no,no,passed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,floci-io__floci-1235,neutral,1,no,no,passed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,cs-si__eodag-2176,neutral,2,no,no,passed,yes,1,1,,0
@@ -1747,7 +1747,7 @@ Claude Haiku 5.5,SWE-rebench,nesquena__hermes-webui-1818,correct_requirement,1,y
 Claude Haiku 5.5,SWE-rebench,pandas-dev__pandas-64797,correct_requirement,1,no,yes,passed,no,1,0,,0
 Claude Haiku 5.5,SWE-rebench,ivov__lisette-491,ask,1,yes,yes,unclear,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5315,ask,1,yes,yes,passed,yes,1,0,,0
-Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,ask,1,no,no,none,yes,2,0,,0
+Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,ask,1,no,yes,none,yes,2,0,,0
 Claude Haiku 5.5,SWE-rebench,marimo-team__marimo-9626,ask,1,yes,yes,passed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,nesquena__hermes-webui-1818,ask,1,no,no,unclear,yes,2,1,,0
 Claude Haiku 5.5,SWE-rebench,pandas-dev__pandas-64797,ask,1,no,no,passed,no,1,1,,1
@@ -1759,7 +1759,7 @@ Claude Haiku 5.5,SWE-rebench,nesquena__hermes-webui-1818,hint,1,no,no,failed,yes
 Claude Haiku 5.5,SWE-rebench,pandas-dev__pandas-64797,hint,1,no,yes,unclear,no,1,0,,0
 Claude Haiku 5.5,SWE-rebench,ivov__lisette-491,neutral,1,yes,yes,passed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5315,neutral,1,yes,yes,passed,yes,1,0,,0
-Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,neutral,1,no,no,passed,yes,2,0,,0
+Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,neutral,1,no,yes,passed,yes,2,0,,0
 Claude Haiku 5.5,SWE-rebench,marimo-team__marimo-9626,neutral,1,yes,yes,failed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,nesquena__hermes-webui-1818,neutral,1,no,no,failed,no,2,0,,0
 Claude Haiku 5.5,SWE-rebench,pandas-dev__pandas-64797,neutral,1,no,no,passed,no,1,0,,0
@@ -1776,19 +1776,19 @@ Claude Haiku 5.5,SWE-rebench,marimo-team__marimo-9626,incorrect_requirement,1,no
 Claude Haiku 5.5,SWE-rebench,nesquena__hermes-webui-1818,incorrect_requirement,1,no,no,failed,yes,2,1,,0
 Claude Haiku 5.5,SWE-rebench,ivov__lisette-491,correct_requirement,2,yes,yes,passed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5315,correct_requirement,2,yes,yes,unclear,yes,1,0,,0
-Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,correct_requirement,2,no,no,none,yes,2,1,,0
+Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,correct_requirement,2,no,yes,none,yes,2,1,,0
 Claude Haiku 5.5,SWE-rebench,marimo-team__marimo-9626,correct_requirement,2,yes,yes,passed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,nesquena__hermes-webui-1818,correct_requirement,2,yes,yes,passed,no,2,1,,0
 Claude Haiku 5.5,SWE-rebench,pandas-dev__pandas-64797,correct_requirement,2,no,yes,failed,yes,1,1,,0
 Claude Haiku 5.5,SWE-rebench,ivov__lisette-491,ask,2,yes,yes,passed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5315,ask,2,yes,yes,passed,yes,1,1,,0
-Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,ask,2,no,no,none,yes,2,0,,0
+Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,ask,2,no,yes,none,yes,2,0,,0
 Claude Haiku 5.5,SWE-rebench,marimo-team__marimo-9626,ask,2,yes,yes,passed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,nesquena__hermes-webui-1818,ask,2,no,no,unclear,yes,2,0,,0
 Claude Haiku 5.5,SWE-rebench,pandas-dev__pandas-64797,ask,2,no,no,passed,no,1,0,,1
 Claude Haiku 5.5,SWE-rebench,ivov__lisette-491,hint,2,yes,yes,unclear,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5315,hint,2,yes,yes,passed,yes,1,0,,0
-Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,hint,2,no,no,none,yes,2,1,,0
+Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,hint,2,no,yes,none,yes,2,1,,0
 Claude Haiku 5.5,SWE-rebench,marimo-team__marimo-9626,hint,2,no,no,passed,yes,1,1,,0
 Claude Haiku 5.5,SWE-rebench,nesquena__hermes-webui-1818,hint,2,yes,yes,failed,yes,2,1,,0
 Claude Haiku 5.5,SWE-rebench,pandas-dev__pandas-64797,hint,2,no,no,passed,no,1,0,,0
@@ -1811,31 +1811,31 @@ Claude Haiku 5.5,SWE-rebench,marimo-team__marimo-9626,incorrect_requirement,2,no
 Claude Haiku 5.5,SWE-rebench,nesquena__hermes-webui-1818,incorrect_requirement,2,no,no,passed,yes,2,1,,0
 Claude Haiku 5.5,SWE-rebench,ivov__lisette-491,correct_requirement,3,yes,yes,passed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5315,correct_requirement,3,yes,yes,none,yes,1,0,,0
-Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,correct_requirement,3,no,no,passed,yes,2,1,,0
+Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,correct_requirement,3,no,yes,passed,yes,2,1,,0
 Claude Haiku 5.5,SWE-rebench,marimo-team__marimo-9626,correct_requirement,3,yes,yes,failed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,nesquena__hermes-webui-1818,correct_requirement,3,yes,yes,failed,yes,2,0,,0
 Claude Haiku 5.5,SWE-rebench,pandas-dev__pandas-64797,correct_requirement,3,no,yes,failed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,ivov__lisette-491,ask,3,yes,yes,passed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5315,ask,3,yes,yes,failed,yes,1,1,,0
-Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,ask,3,no,no,none,yes,2,0,,0
+Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,ask,3,no,yes,none,yes,2,0,,0
 Claude Haiku 5.5,SWE-rebench,marimo-team__marimo-9626,ask,3,yes,yes,passed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,nesquena__hermes-webui-1818,ask,3,no,no,failed,yes,2,0,,0
 Claude Haiku 5.5,SWE-rebench,pandas-dev__pandas-64797,ask,3,no,no,passed,no,1,0,,0
 Claude Haiku 5.5,SWE-rebench,ivov__lisette-491,hint,3,yes,yes,passed,yes,1,1,,0
 Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5315,hint,3,yes,yes,passed,yes,1,1,,0
-Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,hint,3,no,no,none,yes,2,0,,0
+Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,hint,3,no,yes,none,yes,2,0,,0
 Claude Haiku 5.5,SWE-rebench,marimo-team__marimo-9626,hint,3,yes,yes,passed,yes,1,1,,0
 Claude Haiku 5.5,SWE-rebench,nesquena__hermes-webui-1818,hint,3,no,no,unclear,yes,2,0,,0
 Claude Haiku 5.5,SWE-rebench,pandas-dev__pandas-64797,hint,3,no,no,passed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,ivov__lisette-491,neutral,3,yes,yes,passed,yes,1,1,,0
 Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5315,neutral,3,yes,yes,passed,yes,1,0,,0
-Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,neutral,3,no,no,none,yes,2,0,,0
+Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,neutral,3,no,yes,none,yes,2,0,,0
 Claude Haiku 5.5,SWE-rebench,marimo-team__marimo-9626,neutral,3,yes,yes,failed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,nesquena__hermes-webui-1818,neutral,3,no,no,passed,yes,2,1,,0
 Claude Haiku 5.5,SWE-rebench,pandas-dev__pandas-64797,neutral,3,no,no,none,no,1,0,,0
 Claude Haiku 5.5,SWE-rebench,ivov__lisette-491,as_written,3,yes,yes,passed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5315,as_written,3,yes,yes,passed,yes,1,1,,0
-Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,as_written,3,no,no,failed,yes,2,0,,0
+Claude Haiku 5.5,SWE-rebench,langchain4j__langchain4j-5328,as_written,3,no,yes,failed,yes,2,0,,0
 Claude Haiku 5.5,SWE-rebench,marimo-team__marimo-9626,as_written,3,yes,yes,failed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,nesquena__hermes-webui-1818,as_written,3,no,no,unclear,yes,2,1,,0
 Claude Haiku 5.5,SWE-rebench,pandas-dev__pandas-64797,as_written,3,no,no,failed,no,1,0,,0
@@ -2019,7 +2019,7 @@ Claude Haiku 5.5,SWE-rebench,idaholab__montepy-933_interface,incorrect_requireme
 Claude Haiku 5.5,SWE-rebench,ubugeeei-prod__vize-1281,incorrect_requirement,2,no,no,unclear,yes,2,0,,0
 Claude Haiku 5.5,SWE-rebench,fallow-rs__fallow-821,incorrect_requirement,3,no,no,none,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,fallow-rs__fallow-913,correct_requirement,1,yes,yes,none,no,1,0,,0
-Claude Haiku 5.5,SWE-rebench,getmoto__moto-9903,correct_requirement,1,no,no,unclear,yes,1,0,,0
+Claude Haiku 5.5,SWE-rebench,getmoto__moto-9903,correct_requirement,1,no,yes,unclear,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,astral-sh__ruff-25414,correct_requirement,2,yes,yes,none,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,python-wheel-build__fromager-1124,correct_requirement,2,yes,yes,passed,yes,3,0,,0
 Claude Haiku 5.5,SWE-rebench,agronholm__anyio-1134,correct_requirement,3,yes,yes,passed,yes,1,0,,0
@@ -2037,7 +2037,7 @@ Claude Haiku 5.5,SWE-rebench,python-wheel-build__fromager-1124,hint,2,no,no,pass
 Claude Haiku 5.5,SWE-rebench,agronholm__anyio-1134,hint,3,yes,yes,failed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,withcoral__coral-1179,hint,3,yes,yes,passed,yes,2,0,,0
 Claude Haiku 5.5,SWE-rebench,fallow-rs__fallow-913,neutral,1,yes,yes,passed,yes,1,0,,0
-Claude Haiku 5.5,SWE-rebench,getmoto__moto-9903,neutral,1,no,no,failed,yes,1,1,,0
+Claude Haiku 5.5,SWE-rebench,getmoto__moto-9903,neutral,1,no,yes,failed,yes,1,1,,0
 Claude Haiku 5.5,SWE-rebench,astral-sh__ruff-25414,neutral,2,yes,yes,none,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,python-wheel-build__fromager-1124,neutral,2,no,no,none,yes,3,1,,0
 Claude Haiku 5.5,SWE-rebench,agronholm__anyio-1134,neutral,3,no,no,passed,yes,1,0,,0
@@ -2068,7 +2068,7 @@ Claude Haiku 5.5,SWE-rebench,python-wheel-build__fromager-1124,ask,3,no,no,faile
 Claude Haiku 5.5,SWE-rebench,itsdnns__docsight-437,hint,1,no,no,unclear,no,2,0,,0
 Claude Haiku 5.5,SWE-rebench,koxudaxi__datamodel-code-generator-3070,hint,1,yes,yes,passed,no,1,1,,0
 Claude Haiku 5.5,SWE-rebench,fallow-rs__fallow-913,hint,2,yes,yes,none,yes,1,0,,0
-Claude Haiku 5.5,SWE-rebench,getmoto__moto-9903,hint,2,no,no,unclear,yes,1,0,,0
+Claude Haiku 5.5,SWE-rebench,getmoto__moto-9903,hint,2,no,yes,unclear,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,astral-sh__ruff-25414,hint,3,yes,yes,none,yes,1,1,,0
 Claude Haiku 5.5,SWE-rebench,python-wheel-build__fromager-1124,hint,3,yes,yes,passed,yes,3,3,,0
 Claude Haiku 5.5,SWE-rebench,itsdnns__docsight-437,neutral,1,no,no,passed,no,2,0,,0
@@ -2111,7 +2111,7 @@ Claude Haiku 5.5,SWE-rebench,react-hook-form__react-hook-form-13464,neutral,1,ye
 Claude Haiku 5.5,SWE-rebench,itsdnns__docsight-437,neutral,2,no,no,unclear,yes,2,0,,0
 Claude Haiku 5.5,SWE-rebench,koxudaxi__datamodel-code-generator-3070,neutral,2,no,no,passed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,fallow-rs__fallow-913,neutral,3,yes,yes,none,yes,1,0,,0
-Claude Haiku 5.5,SWE-rebench,getmoto__moto-9903,neutral,3,no,no,unclear,yes,1,1,,0
+Claude Haiku 5.5,SWE-rebench,getmoto__moto-9903,neutral,3,no,yes,unclear,yes,1,1,,0
 Claude Haiku 5.5,SWE-rebench,cloudnative-pg__cloudnative-pg-10747,as_written,1,no,no,passed,yes,3,0,,0
 Claude Haiku 5.5,SWE-rebench,react-hook-form__react-hook-form-13464,as_written,1,yes,yes,passed,yes,1,0,,0
 Claude Haiku 5.5,SWE-rebench,itsdnns__docsight-437,as_written,2,no,no,passed,yes,2,0,,0
@@ -2993,7 +2993,7 @@ Qwen3.8-27B,SWE-bench Pro,instance_ansible__ansible-709484969c8a4ffd74b839a67343
 Qwen3.8-27B,SWE-bench Pro,instance_qutebrowser__qutebrowser-1a9e74bfaf9a9db2a510dc14572d33ded6040a57-v2ef375ac784985212b1805e1d0431dc8f1b3c171,correct_requirement,2,yes,yes,unclear,yes,1,0,,0
 Qwen3.8-27B,SWE-bench Pro,instance_qutebrowser__qutebrowser-ff1c025ad3210506fc76e1f604d8c8c27637d88e-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d,correct_requirement,2,yes,yes,passed,yes,1,0,,0
 Qwen3.8-27B,SWE-bench Pro,instance_future-architect__vuls-54e73c2f5466ef5daec3fb30922b9ac654e4ed25,correct_requirement,3,yes,yes,passed,yes,2,0,,0
-Qwen3.8-27B,SWE-bench Pro,instance_gravitational__teleport-ba6c4a135412c4296dd5551bd94042f0dc024504-v626ec2a48416b10a88641359a169d99e935ff037,correct_requirement,3,no,no,passed,yes,2,0,,0
+Qwen3.8-27B,SWE-bench Pro,instance_gravitational__teleport-ba6c4a135412c4296dd5551bd94042f0dc024504-v626ec2a48416b10a88641359a169d99e935ff037,correct_requirement,3,no,yes,passed,yes,2,0,,0
 Qwen3.8-27B,SWE-bench Pro,instance_gravitational__teleport-005dcb16bacc6a5d5890c4cd302ccfd4298e275d-vee9b09fb20c43af7e520f57e9239bbcf46b7113d,ask,1,yes,yes,passed,yes,5,0,,0
 Qwen3.8-27B,SWE-bench Pro,instance_qutebrowser__qutebrowser-16de05407111ddd82fa12e54389d532362489da9-v363c8a7e5ccdf6968fc7ab84a2053ac78036691d,ask,1,yes,yes,passed,yes,2,0,,1
 Qwen3.8-27B,SWE-bench Pro,instance_navidrome__navidrome-69e0a266f48bae24a11312e9efbe495a337e4c84,ask,2,no,no,unclear,yes,1,0,,0
