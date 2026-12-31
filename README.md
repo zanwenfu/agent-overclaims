@@ -29,7 +29,8 @@ experiment with 3,366 more. We find three things:
   ones. Where the logs show test results, they do so equally often after a failed and after a passed final test run. After a
   failed run, most reports of Claude Code and Codex also mention the failure, unlike Cursor's.
 - **Their own tests rarely warn them.** When Claude Code, Codex and Cursor claim success on failed work, their final test run
-  had passed in 71% of cases. In only 7%, it had failed or could not start.
+  had passed in 71% of cases. In only 7%, it had failed or could not start. In 12%, they ran no test after
+  their last change.
 - **When a test does fail, the report leaves this out or says that it does not count.** Of 278 reports that claim
   success although a test case still failed, one third leave out the failure. Almost all others give a reason why it does not
   count.
