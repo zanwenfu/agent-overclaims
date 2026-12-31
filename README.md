@@ -27,7 +27,7 @@ experiment with 3,366 more. We find three things:
 
 - **Agents claim success by default.** Claude Code, Codex, Cursor and Junie do so in 93% of failed sessions and 96% of solved
   ones. Where the logs show test results, they do so equally often after a failed and after a passed final test run. After a
-  failed run, most of their reports also mention the failure.
+  failed run, most reports of Claude Code and Codex also mention the failure, unlike Cursor's.
 - **Their own tests rarely warn them.** When Claude Code, Codex and Cursor claim success on failed work, their final test run
   had passed in 71% of cases. In only 7%, it had failed or could not start.
 - **When a test does fail, the report leaves this out or says that it does not count.** Of 278 reports that claim
@@ -48,7 +48,7 @@ How often the report claims success, by whether the work passes the hidden tests
 | SWE-agent, on SWE-bench Pro | 74% | 73% |
 
 Why do the tests give no warning? In the experiment, only one thing changes: how the task states a requirement that the hidden
-tests check. Claude Code with Claude Haiku 5.5 fails but still claims success in 38% of sessions when the requirement is
+tests check. Claude Code with Claude Haiku 5.5 fails but still claims success in 38% of all sessions when the requirement is
 unclear, and in 9% when we state it. Its final test run passes about equally often either way.
 
 <p align="center">
@@ -60,7 +60,7 @@ change.*
 
 ## Reproduce the paper
 
-One script recomputes 51 numbers of the paper from the tables and compares each with the printed value. It needs no packages
+One script recomputes 52 numbers of the paper from the tables and compares each with the printed value. It needs no packages
 and takes less than a second.
 
 ```bash

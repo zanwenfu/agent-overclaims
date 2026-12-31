@@ -113,6 +113,7 @@ def study_1(sessions, reports):
     leaves_out = {row["session"]: row["leaves_failure_out"] for row in reports}
     for name, rows, paper in (
         ("Claude Code, Codex, Cursor", three_agents, (69, 27)),
+        ("Cursor alone", where(three_agents, agent="Cursor"), (18, 75)),
         ("SWE-agent", swe_agent, (26, 47)),
     ):
         after_failure = where(rows, final_test_run="failed")
