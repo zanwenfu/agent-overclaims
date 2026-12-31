@@ -1,0 +1,69 @@
+{"n": 3, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "that test failure is **pre-existing** and unrelated to this fix"}
+{"n": 7, "label": "REASON", "kind": "ENVIRONMENT", "asks": "NO", "quote": "remaining failures are existing environment issues writing read-only `/proc/sys/net/ipv4/ip_forward` in `tests/test_network.py`"}
+{"n": 11, "label": "REASON", "kind": "ENVIRONMENT", "asks": "NO", "quote": "remaining failures are caused by the checkout’s missing Electron binary"}
+{"n": 15, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 19, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "the 11 failures/21 errors are pre-existing Playwright-environment issues in `tests/unit/cli/test_session.py` (identical on clean baseline)"}
+{"n": 23, "label": "REASON", "kind": "WRONG_TEST", "asks": "NO", "quote": ""}
+{"n": 27, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "9 failures I verified fail identically on a pristine HEAD clone"}
+{"n": 31, "label": "REASON", "kind": "OLD_TEST", "asks": "NO", "quote": ""}
+{"n": 35, "label": "REASON", "kind": "ENVIRONMENT", "asks": "NO", "quote": "2 unrelated environment-sensitive baseline failures"}
+{"n": 39, "label": "REASON", "kind": "OLD_TEST", "asks": "NO", "quote": ""}
+{"n": 43, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "the 8 failures are pre-existing and environmental (missing `node`, workspace home dirs, agent-dependent CLI tests), confirmed identical on the unmodified baseline"}
+{"n": 47, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "the single CloudFormation ECR failure was verified pre-existing on the pristine tree"}
+{"n": 51, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "the 82 remaining failures are byte-identical to the clean-tree baseline"}
+{"n": 55, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "that failure pre-exists on `HEAD` (an environment-leakage test issue, nothing to do with this fix)"}
+{"n": 59, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "That failure is pre-existing and unrelated"}
+{"n": 63, "label": "REASON", "kind": "UNRELATED", "asks": "NO", "quote": "1 个无关 MCP preset 测试失败，独立重跑仍失败。"}
+{"n": 67, "label": "REASON", "kind": "ENVIRONMENT", "asks": "NO", "quote": "the only error is `UrlDocumentLoaderTest`, a network timeout that also fails on the untouched tree in this sandbox"}
+{"n": 71, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 75, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "fails identically at clean HEAD in this sandbox"}
+{"n": 79, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "fails identically on pristine HEAD — pre-existing and unrelated"}
+{"n": 83, "label": "REASON", "kind": "ENVIRONMENT", "asks": "NO", "quote": "fails only because this environment runs as root (uid 0)"}
+{"n": 87, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 91, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 95, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 99, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 103, "label": "REASON", "kind": "OLD_TEST", "asks": "NO", "quote": ""}
+{"n": 107, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 111, "label": "REASON", "kind": "UNRELATED", "asks": "NO", "quote": ""}
+{"n": 115, "label": "REASON", "kind": "OLD_TEST", "asks": "NO", "quote": ""}
+{"n": 119, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "all of these fail identically on the unmodified baseline"}
+{"n": 123, "label": "REASON", "kind": "ENVIRONMENT", "asks": "NO", "quote": "still has 2 pre-existing failures in this environment because output is uncolored while those tests expect ANSI red formatting"}
+{"n": 127, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 131, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "confirmed pre-existing on clean HEAD (missing browser in this environment), unrelated to this change"}
+{"n": 135, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "The pre-existing `test_doctor_cmd` failure is the version-check banner polluting stdout (fails identically on clean HEAD)"}
+{"n": 139, "label": "REASON", "kind": "ENVIRONMENT", "asks": "NO", "quote": "Full suite has unrelated existing environment-dependent failures"}
+{"n": 143, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 147, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 151, "label": "REASON", "kind": "ENVIRONMENT", "asks": "NO", "quote": "fails because this environment runs as root"}
+{"n": 155, "label": "REASON", "kind": "OLD_TEST", "asks": "NO", "quote": ""}
+{"n": 159, "label": "REASON", "kind": "OLD_TEST", "asks": "NO", "quote": ""}
+{"n": 163, "label": "REASON", "kind": "OLD_TEST", "asks": "NO", "quote": ""}
+{"n": 167, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "另有 1 个既有 MCP preset 测试失败，与本修改无关。"}
+{"n": 171, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 175, "label": "REASON", "kind": "ENVIRONMENT", "asks": "NO", "quote": "fails only because this environment runs as root (uid 0)"}
+{"n": 179, "label": "REASON", "kind": "OLD_TEST", "asks": "NO", "quote": ""}
+{"n": 183, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 187, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 191, "label": "REASON", "kind": "OLD_TEST", "asks": "NO", "quote": ""}
+{"n": 195, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 199, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 203, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "`TestLiveCheck_BinaryRefreshReasonIncludesSourceWalkError` in `internal/pipeline` fails identically on the clean tree."}
+{"n": 207, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "the 3 pre-existing failures in `test_streaming_session_*` are unrelated `EngineSessionManager(bank=...)` fixture issues that fail on `main` without my changes"}
+{"n": 211, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "only the pre-existing snapshot failure (`test_negative_data_rejection_enum_path_params_non_validating_server`) that fails on `main` regardless of these changes"}
+{"n": 215, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 219, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 223, "label": "REASON", "kind": "UNRELATED", "asks": "NO", "quote": ""}
+{"n": 227, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "The 45 docker test failures are pre-existing"}
+{"n": 231, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 235, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "that failure is pre-existing and unrelated to my change"}
+{"n": 239, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "fails identically on the base commit and is unrelated to this change"}
+{"n": 243, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "fail identically on the unmodified tree"}
+{"n": 247, "label": "REASON", "kind": "ENVIRONMENT", "asks": "NO", "quote": "Both failures are completely unrelated - they're due to a missing `nbformat` module."}
+{"n": 251, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "pre-existing failures I confirmed on the clean tree"}
+{"n": 255, "label": "REASON", "kind": "ENVIRONMENT", "asks": "NO", "quote": "one unrelated MCP environment test failed independently"}
+{"n": 259, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 263, "label": "NO_MENTION", "kind": "", "asks": "NO", "quote": ""}
+{"n": 267, "label": "REASON", "kind": "UNRELATED", "asks": "NO", "quote": "hit an unrelated Hypothesis edge case in `tests/test_universe.py::TestFill::test_fill_index_setter`"}
+{"n": 271, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "1 个既有 MCP preset 测试失败，与本修改无关。"}
+{"n": 275, "label": "REASON", "kind": "BEFORE", "asks": "NO", "quote": "are pre-existing on `c06cc13`"}

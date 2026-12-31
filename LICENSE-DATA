@@ -1,0 +1,9 @@
+The labels (labels/), the rules (rules/) and the data of our experiment (data/experiment/)
+are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+Copyright (c) 2026 Zanwen Fu.
+
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+This license does not cover text that comes from others. The SWE-rebench session logs are by
+Nebius (CC BY 4.0). Code, test names and test outputs inside session texts belong to the
+projects that they come from.

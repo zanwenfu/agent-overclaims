@@ -1,0 +1,97 @@
+{"id": "T01-q1", "label": "AMBIGUOUS", "answer": null, "quote": "malformed names with whitespace, special characters, or incorrect formats", "reason": "'Incorrect formats' and 'expected naming patterns' could include a missing prefix, but the pattern is never given."}
+{"id": "T02-q1", "label": "AMBIGUOUS", "answer": null, "quote": "covering both cover and avatar variants with all supported extensions (.png, .jpeg, .jpg, .bmp)", "reason": "'All profile image files' and the named pattern with extensions point to different sets of files."}
+{"id": "T03-q1", "label": "IMPLIED", "answer": "A", "quote": "The module should return structured results containing all computed packet statistics and success/failure status", "reason": "Results with all statistics are returned along with the failure status, so a failure carries them."}
+{"id": "T04-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "Continuations and preserved line breaks are mentioned, but nothing about leading whitespace."}
+{"id": "T05-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "No order between the auto evpn command and manual route-target commands is given."}
+{"id": "T05-q2", "label": "MISSING", "answer": null, "quote": "", "reason": "No order between import and export lines is given."}
+{"id": "T05-q3", "label": "MISSING", "answer": null, "quote": "", "reason": "No order for mixed additions and removals is given."}
+{"id": "T05-q4", "label": "AMBIGUOUS", "answer": null, "quote": "The module must apply the default direction `both` by adding or removing both `import` and `export` entries for the given value.", "reason": "Adding or removing both entries can mean one unit or per-direction handling; partial state is not addressed."}
+{"id": "T06-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "The source of the name is not stated, only expected output strings."}
+{"id": "T06-q2", "label": "MISSING", "answer": null, "quote": "", "reason": "The source of the version is not stated."}
+{"id": "T07-q1", "label": "IMPLIED", "answer": "B", "quote": "Chain creation should only occur as a side-effect if required for rule management, never redundantly.", "reason": "Chains are created as a side effect of rule management, so the chain is checked when adding a rule."}
+{"id": "T08-q1", "label": "AMBIGUOUS", "answer": null, "quote": "The clause must appear in the correct order relative to other arguments (such as `-p`, `--destination-port`, `-j`) according to iptables syntax.", "reason": "Order is mentioned but only as 'correct order according to iptables syntax', which does not name the position."}
+{"id": "T09-q1", "label": "IMPLIED", "answer": "A", "quote": "The base package files `ansible/__init__.py` and `ansible/module_utils/__init__.py` must always be included in the generated module payload regardless of discovered dependencies.", "reason": "Only the two base files are always included; other files come from discovered imports."}
+{"id": "T10-q1", "label": "AMBIGUOUS", "answer": null, "quote": "`_validate_hosts` should raise `AnsibleParserError` when `hosts` is present but empty or set to `None`", "reason": "False or 0 is neither a string nor a sequence, yet could also count as empty."}
+{"id": "T11-q1", "label": "AMBIGUOUS", "answer": null, "quote": "if both `version` and `date` are provided", "reason": "'Provided' could mean not None or non-empty; empty strings are not discussed."}
+{"id": "T12-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "Nothing says whether the reload or dialog waits for stopping the client."}
+{"id": "T13-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "The last_chunk_sequence field is not described; only chunk numbering from 1."}
+{"id": "T14-q1", "label": "AMBIGUOUS", "answer": null, "quote": "without synthesizing extra endpoint values", "reason": "Uniformly spaced resampling without extra endpoint values fits either endpoint-keeping picks or the fast resample."}
+{"id": "T15-q1", "label": "IMPLIED", "answer": "B", "quote": "the last event in the first result’s timeline equals the first event in the next result’s timeline (same event_id)", "reason": "'First' and 'next' of consecutive results read as index i then i+1; no reversed order is mentioned."}
+{"id": "T16-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "The order of sinks in the array is not stated."}
+{"id": "T17-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "Only existence of the directory is described; no check that it is a directory."}
+{"id": "T18-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "Case handling of ProductName is not stated."}
+{"id": "T18-q2", "label": "MISSING", "answer": null, "quote": "", "reason": "Empty ProductVersion is not addressed."}
+{"id": "T18-q3", "label": "MISSING", "answer": null, "quote": "", "reason": "Only 'Name = app name' is given; the fallback chain is not specified."}
+{"id": "T18-q4", "label": "IMPLIED", "answer": "A", "quote": "Its input consists of blank-line-separated app records", "reason": "Records are separated by blank lines, so a final record without a trailing blank line is still a record."}
+{"id": "T19-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "Brackets are said to be parsed but whether BindAddress keeps them is not stated."}
+{"id": "T20-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "Severity is set from cvss but normalization is not mentioned."}
+{"id": "T21-q1", "label": "AMBIGUOUS", "answer": null, "quote": "apply regular expressions to affected package names", "reason": "Says regexes apply to affected package names but not whether one or all names must match."}
+{"id": "T21-q2", "label": "MISSING", "answer": null, "quote": "", "reason": "CVEs without affected packages are not mentioned for the package filter."}
+{"id": "T22-q1", "label": "AMBIGUOUS", "answer": null, "quote": "the OVAL vulnerability detection should correctly assess vulnerabilities against source packages when appropriate", "reason": "'When appropriate' does not say how binary-package requests are treated."}
+{"id": "T22-q2", "label": "IMPLIED", "answer": "A", "quote": "Package parsing should extract package names, versions, architectures, and source package associations from Alpine package manager output.", "reason": "Architectures are to be extracted from package output, so the arch column is kept."}
+{"id": "T22-q3", "label": "MISSING", "answer": null, "quote": "", "reason": "Non-package lines are not discussed."}
+{"id": "T22-q4", "label": "MISSING", "answer": null, "quote": "", "reason": "Version of a source package is not stated."}
+{"id": "T22-q5", "label": "MISSING", "answer": null, "quote": "", "reason": "Order of binary names is not stated."}
+{"id": "T23-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "The table check for insert, update and delete is not described."}
+{"id": "T23-q2", "label": "AMBIGUOUS", "answer": null, "quote": "The parser must handle NULL values in columns by returning appropriate zero values or errors depending on the column type.", "reason": "NULL handling depends on type but which types give zero values is not said."}
+{"id": "T23-q3", "label": "MISSING", "answer": null, "quote": "", "reason": "Order of type check and NULL check is not stated."}
+{"id": "T23-q4", "label": "MISSING", "answer": null, "quote": "", "reason": "Order of column parsing is not stated."}
+{"id": "T23-q5", "label": "MISSING", "answer": null, "quote": "", "reason": "Order of the Delete and Put events is not stated."}
+{"id": "T24-q1", "label": "AMBIGUOUS", "answer": null, "quote": "if the parent is missing, the operation should fail with the path-qualified error `no such file or directory <path>`.", "reason": "'<path>' could be the parent or the target path."}
+{"id": "T25-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "Anchoring of regexp.match arguments is not stated; only converted wildcards are anchored."}
+{"id": "T25-q2", "label": "AMBIGUOUS", "answer": null, "quote": "raw regular expressions (e.g., `^foo$`)", "reason": "Only examples are given, so values that fit both kinds are not decided."}
+{"id": "T26-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "What text seeds the streaming counter is not stated."}
+{"id": "T27-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "The source of the trusted cluster list is not stated."}
+{"id": "T28-q1", "label": "AMBIGUOUS", "answer": null, "quote": "for the maximum number of in-flight items", "reason": "Capacity is a maximum of in-flight items, but when a slot is reserved relative to taking input is not said."}
+{"id": "T28-q2", "label": "MISSING", "answer": null, "quote": "", "reason": "When a slot is freed is not stated."}
+{"id": "T28-q3", "label": "MISSING", "answer": null, "quote": "", "reason": "Whether finished but waiting results hold slots is not stated."}
+{"id": "T28-q4", "label": "AMBIGUOUS", "answer": null, "quote": "method to terminate all background operations", "reason": "'Terminate' may or may not include waiting for running work functions."}
+{"id": "T29-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "When the TTL starts is not stated."}
+{"id": "T30-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "The role map written to trusted clusters is not described."}
+{"id": "T31-q1", "label": "AMBIGUOUS", "answer": null, "quote": "The overall state must be reported as ok only if all tracked components are in the ok state.", "reason": "With no tracked components, 'all are ok' is vacuously true or not applicable."}
+{"id": "T31-q2", "label": "AMBIGUOUS", "answer": null, "quote": "it must remain in a recovering state until at least `defaults.HeartbeatCheckPeriod * 2` has elapsed before becoming fully ok.", "reason": "It does not say whether elapsed time alone or a later event moves the component to ok."}
+{"id": "T32-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "Counter handling on cursor close is not stated."}
+{"id": "T32-q2", "label": "MISSING", "answer": null, "quote": "", "reason": "TryRead result with no items is not stated."}
+{"id": "T33-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "The return value on a dropped event is not stated."}
+{"id": "T33-q2", "label": "MISSING", "answer": null, "quote": "", "reason": "Forwarding order is not stated."}
+{"id": "T34-q1", "label": "IMPLIED", "answer": "A", "quote": "when endpoints exist it selects one, updates `sess.kubeAddress`, and dials through `teleportClusterClient.dialEndpoint`.", "reason": "It selects one endpoint and dials it; no fallback to others is described."}
+{"id": "T35-q1", "label": "AMBIGUOUS", "answer": null, "quote": "The system must include logic to calculate the end of a 10,000-cover batch range given a starting cover ID.", "reason": "'End of a batch range' fits either rounding to a boundary or adding 10,000."}
+{"id": "T36-q1", "label": "IMPLIED", "answer": "B", "quote": "should be added to the `deletes` list in the resulting update state", "reason": "Only the record's own key is said to be added to deletes; no derived deletes are described."}
+{"id": "T36-q2", "label": "IMPLIED", "answer": "B", "quote": "Handles edition records; routes to works or creates a synthetic work when needed.", "reason": "The edition updater creates the synthetic work, which the work updater then processes."}
+{"id": "T37-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "Whitespace handling is not mentioned."}
+{"id": "T38-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "Names with honorifics or initials are not discussed."}
+{"id": "T39-q1", "label": "IMPLIED", "answer": "B", "quote": "the relevant organization name must be derived from subfields `a`, `b`, `c`, and `d` and included under `org`.", "reason": "One organization name is built from a, b, c, d; separate per-subfield entries are not described."}
+{"id": "T40-q1", "label": "AMBIGUOUS", "answer": null, "quote": "responsible for determining whether a given or current date falls within a specified month and day range, independently of the year.", "reason": "'Within a range' does not say if the end day is included."}
+{"id": "T41-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "Handling of multi-word lcc values is not described."}
+{"id": "T42-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "Which IP the whitelist check uses is not stated."}
+{"id": "T43-q1", "label": "AMBIGUOUS", "answer": null, "quote": "is registered outside of the authentication middleware", "reason": "Only 'outside the authentication middleware' is said; other middleware are not named."}
+{"id": "T44-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "How rootFolder relates to reported paths is not stated."}
+{"id": "T44-q2", "label": "MISSING", "answer": null, "quote": "", "reason": "What is sent on the error channel on success is not stated."}
+{"id": "T45-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "The offset is not given, only 'normalized to the ReplayGain level'."}
+{"id": "T46-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "Image type detection on short streams is not mentioned."}
+{"id": "T47-q1", "label": "AMBIGUOUS", "answer": null, "quote": "Public function that wraps a writer to add CRLF line endings on Windows", "reason": "It may check Windows itself or leave that to SetOutput; both fit."}
+{"id": "T48-q1", "label": "STATED", "answer": "A", "quote": "The Subsonic `GetCoverArt` handler must log a warning message when `ErrUnavailable` is returned for an artwork request and return a not-found response in the Subsonic XML format.", "reason": "The handler gets ErrUnavailable (from Get) and returns not found."}
+{"id": "T48-q2", "label": "MISSING", "answer": null, "quote": "", "reason": "The placeholder for an unknown kind of ID is not stated."}
+{"id": "T49-q1", "label": "AMBIGUOUS", "answer": null, "quote": "gains the optional fields IsProton?: number", "reason": "The IsProton field exists on Recipient but the text does not say what isProtonSender reads."}
+{"id": "T49-q2", "label": "MISSING", "answer": null, "quote": "", "reason": "Behavior in recipient-display mode is not described."}
+{"id": "T50-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "The value of the retry constant is not given."}
+{"id": "T51-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "Which subscription's Renew decides is not stated."}
+{"id": "T52-q1", "label": "IMPLIED", "answer": "A", "quote": "The `fetchLink` function inside `useLink` should check `linkFetchErrors` before performing an API call", "reason": "The fetchLink that performs the API call is the one that checks the cache."}
+{"id": "T53-q1", "label": "AMBIGUOUS", "answer": null, "quote": "user-defined labels/folders and returning the original built-in label ID for system mailboxes", "reason": "How user-defined versus system is decided is not given."}
+{"id": "T54-q1", "label": "IMPLIED", "answer": "B", "quote": "after all backend item-modifying operations have fully completed", "reason": "The list waits for all item-modifying operations, so all of them must be tracked."}
+{"id": "T55-q1", "label": "IMPLIED", "answer": "A", "quote": "On platforms other than Windows, if the error detail is", "reason": "The hint applies when the error detail is one of the two exact texts."}
+{"id": "T56-q1", "label": "IMPLIED", "answer": "B", "quote": "each suggestion presenting the path in the first position", "reason": "Suggestions present the path itself, and file:/// input gives the same suggestions as the plain path."}
+{"id": "T56-q2", "label": "IMPLIED", "answer": "B", "quote": "should suggest the matching entries under that directory in a deterministic order", "reason": "Only a sorted order is deterministic; raw listing order is not."}
+{"id": "T57-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "The target locale for each special case is not given."}
+{"id": "T57-q2", "label": "MISSING", "answer": null, "quote": "", "reason": "The locale file directory is not stated."}
+{"id": "T58-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "The order inside the combined value is not stated."}
+{"id": "T59-q1", "label": "IMPLIED", "answer": "A", "quote": "nested access with dictionary lookups (`conf.aliases['a'].propname`)", "reason": "Each key must be a valid option, so only 'aliases' can be the key."}
+{"id": "T60-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "Quote removal rules are not stated."}
+{"id": "T60-q2", "label": "MISSING", "answer": null, "quote": "", "reason": "Malformed input handling is not stated."}
+{"id": "T61-q1", "label": "AMBIGUOUS", "answer": null, "quote": "may contain decimal values", "reason": "'Decimal values' does not say whether '1.' or '.1' count."}
+{"id": "T61-q2", "label": "MISSING", "answer": null, "quote": "", "reason": "Exponent notation is not mentioned."}
+{"id": "T62-q1", "label": "IMPLIED", "answer": "A", "quote": "Existing image policy values (always, never, smart) should continue to work unchanged across all Qt versions to maintain backward compatibility.", "reason": "Always and never are said to stay unchanged, so no classifier setting is added to them."}
+{"id": "T63-q1", "label": "AMBIGUOUS", "answer": null, "quote": "Decimal inputs should be interpreted as fractions of the respective range.", "reason": "Scaling to a range is described but not whether the fraction is truncated or rounded."}
+{"id": "T64-q1", "label": "AMBIGUOUS", "answer": null, "quote": "The changelog should appear only after meaningful upgrades (e.g., minor or major releases)", "reason": "Filter values are named but whether each also matches larger changes is not said."}
+{"id": "T65-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "The text says nothing about the open_base_url interaction."}
+{"id": "T66-q1", "label": "MISSING", "answer": null, "quote": "", "reason": "How the regex is matched is not stated."}
